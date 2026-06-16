@@ -1,4 +1,11 @@
-Privacy Policy for PixlFIT
+---
+title: "Ivanti Ticket Report Tool"
+description: "Data visualisation and reporting tool to be used with Ivanti ticketing system"
+pubDate: "Aug 28 2025"
+heroImage: "/ivanti-ticket-report-tool.jpg"
+---
+
+## Privacy Policy for PixlFIT
 
 Last Updated: June 2026
 
