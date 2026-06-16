@@ -1,7 +1,7 @@
 ---
-title: "Ivanti Ticket Report Tool"
-description: "Data visualisation and reporting tool to be used with Ivanti ticketing system"
-pubDate: "Aug 28 2025"
+title: "PixlFIT Privacy Policy"
+description: "Privacy policy for PixlFIT App"
+pubDate: "June 16 2026"
 heroImage: "/ivanti-ticket-report-tool.jpg"
 ---
 
