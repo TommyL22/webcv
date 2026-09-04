@@ -40,7 +40,7 @@ Mozzy is local-first by default. There is no account, social feed, advertising o
 
 ## Support
 
-Need help with Mozzy? Email [{{SUPPORT_EMAIL}}](mailto:{{SUPPORT_EMAIL}}). We aim to reply within two working days.
+Need help with Mozzy? Email [me@tommyl22.com](mailto:me@tommyl22.com). We aim to reply within two working days.
 
 ### Frequently asked questions
 
@@ -86,9 +86,8 @@ Delete individual events from within Mozzy. Deleting the app removes its remaini
 
 ### Contact
 
-**Developer:** {{DEVELOPER_NAME}}  
-**Email:** [{{SUPPORT_EMAIL}}](mailto:{{SUPPORT_EMAIL}})  
-**Address:** {{POSTAL_ADDRESS}}
+**Developer:** Thomas Lind  
+**Email:** [me@tommyl22.com](mailto:me@tommyl22.com)
 
 When contacting support, please include your iPhone model, iOS version and a short description of what happened. Do not email private photos or sensitive information.
 
@@ -101,7 +100,7 @@ When contacting support, please include your iPhone model, iOS version and a sho
 **Effective date:** 4 September 2026  
 **Last updated:** 4 September 2026
 
-Mozzy is developed by {{DEVELOPER_NAME}} ("we", "us" or "our"). This Privacy Policy explains how information is handled when you use the Mozzy iPhone application.
+Mozzy is developed by Thomas Lind ("we", "us" or "our"). This Privacy Policy explains how information is handled when you use the Mozzy iPhone application.
 
 ### The short version
 
@@ -191,10 +190,9 @@ If Mozzy later adds accounts, cloud synchronisation, analytics, advertising, cra
 
 ### Privacy contact
 
-Questions about privacy can be sent to [{{SUPPORT_EMAIL}}](mailto:{{SUPPORT_EMAIL}}).
+Questions about privacy can be sent to [me@tommyl22.com](mailto:me@tommyl22.com).
 
-**Data controller:** {{DEVELOPER_NAME}}  
-**Contact address:** {{POSTAL_ADDRESS}}
+**Data controller:** Thomas Lind
 
 ---
 
