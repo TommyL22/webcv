@@ -4,7 +4,7 @@ description: "Tool to check the Wildfire, Apps & Threats and Anti-virus versions
 pubDate: "Nov 20 2024"
 kind: "tool"
 tags: ["Python", "Palo Alto", "Automation"]
-heroImage: "/panorama-checks.jpg"
+heroImage: "/panorama-checks.svg"
 ---
 
 A simple **Tkinter-based GUI tool** for checking update statuses on **Palo Alto Panorama Firewalls**.  

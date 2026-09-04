@@ -119,7 +119,7 @@ const description =
 	.item__img {
 		display: block;
 		width: 100%;
-		aspect-ratio: 16 / 9;
+		aspect-ratio: var(--poster);
 		transition: transform var(--dur-3) var(--ease);
 	}
 
@@ -235,16 +235,16 @@ const description =
 			grid-column: 1 / -1;
 			display: grid;
 			grid-template-columns: 1.1fr 1fr;
-			align-items: stretch;
+			align-items: center;
 		}
 
 		.item--feature .item__frame {
-			height: 100%;
+			align-self: center;
 		}
 
 		.item--feature .item__img {
-			height: 100%;
-			aspect-ratio: 16 / 10;
+			height: auto;
+			aspect-ratio: var(--poster);
 		}
 
 		.item--feature .item__body {

@@ -87,6 +87,10 @@
   --dur-3: 300ms;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
+  /* The portfolio posters' native ratio (1200x630). Every box that displays
+     one uses this, so `object-fit: cover` has nothing to crop. */
+  --poster: 1200 / 630;
+
   --rail: 5.5rem;
   --container: 1160px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);

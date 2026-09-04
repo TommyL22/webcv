@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Panorama Checks — a Python and Tkinter tool that reads Panorama CSV exports and names the firewall nodes running outdated security content">
+  <defs>
+    <radialGradient id="pc-sky" cx="26%" cy="-6%" r="94%">
+      <stop offset="0%" stop-color="#14261f"/>
+      <stop offset="52%" stop-color="#101720"/>
+      <stop offset="100%" stop-color="#0B0D12"/>
+    </radialGradient>
+    <linearGradient id="pc-pill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+    <filter id="pc-soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="78"/>
+    </filter>
+    <filter id="pc-lift" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="22" stdDeviation="30" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#pc-sky)"/>
+  <circle cx="150" cy="52"  r="272" fill="#34D399" opacity="0.14" filter="url(#pc-soft)"/>
+  <circle cx="1082" cy="608" r="238" fill="#FF6B7D" opacity="0.11" filter="url(#pc-soft)"/>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+
+    <!-- mark: four nodes, one behind -->
+    <g transform="translate(96 84)">
+      <g>
+        <rect x="0"  y="0"  width="18" height="18" rx="5" fill="#34D399"/>
+        <rect x="23" y="0"  width="18" height="18" rx="5" fill="#34D399"/>
+        <rect x="0"  y="23" width="18" height="18" rx="5" fill="#34D399" opacity="0.55"/>
+        <rect x="23" y="23" width="18" height="18" rx="5" fill="#FF6B7D"/>
+      </g>
+      <text x="62" y="30" font-size="40" font-weight="800" letter-spacing="-0.5">
+        <tspan fill="#F4F5F7">Panorama</tspan><tspan fill="#34D399"> Checks</tspan>
+      </text>
+      <text x="64" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="12.5" font-weight="700" letter-spacing="5.5" fill="#818BA1">CONTENT VERSIONS</text>
+    </g>
+
+    <!-- headline: kept narrow so it never runs under the status table at x=616 -->
+    <text x="96" y="228" font-size="58" font-weight="800" letter-spacing="-1.5" fill="#F4F5F7">Catch the</text>
+    <text x="96" y="292" font-size="58" font-weight="800" letter-spacing="-1.5" fill="#F4F5F7">nodes that</text>
+    <text x="96" y="356" font-size="58" font-weight="800" letter-spacing="-1.5" fill="#F4F5F7">fell <tspan fill="#34D399">behind</tspan>.</text>
+
+    <text x="98" y="406" font-size="21" font-weight="500" fill="#818BA1">Point it at a Panorama CSV export —</text>
+    <text x="98" y="436" font-size="21" font-weight="500" fill="#818BA1">it names every node off the latest content.</text>
+
+    <!-- the report: what the tool actually puts on screen -->
+    <g filter="url(#pc-lift)">
+      <rect x="616" y="150" width="488" height="336" rx="22" fill="#12151D" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700">
+      <text x="640" y="186" font-size="11.5" letter-spacing="2.2" fill="#F4F5F7">NODE CONTENT CHECK</text>
+      <text x="1080" y="186" font-size="10.5" letter-spacing="1.2" fill="#5A6275" text-anchor="end">LATEST IN SET · 8925-9016</text>
+      <line x1="632" y1="204" x2="1084" y2="204" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+
+      <!-- column headings -->
+      <g font-size="10" letter-spacing="2" fill="#5A6275">
+        <text x="640" y="228">NODE</text>
+        <text x="724" y="228">AAT</text>
+        <text x="812" y="228">AV</text>
+        <text x="900" y="228">WF</text>
+        <text x="1080" y="228" text-anchor="end">STATUS</text>
+      </g>
+      <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+        <line x1="632" y1="251" x2="1084" y2="251"/><line x1="632" y1="289" x2="1084" y2="289"/>
+        <line x1="632" y1="327" x2="1084" y2="327"/><line x1="632" y1="365" x2="1084" y2="365"/>
+        <line x1="632" y1="403" x2="1084" y2="403"/><line x1="632" y1="441" x2="1084" y2="441"/>
+      </g>
+
+      <!-- node labels -->
+      <g font-size="13" fill="#F4F5F7">
+        <text x="640" y="270">FW-01</text><text x="640" y="308">FW-02</text><text x="640" y="346">FW-03</text>
+        <text x="640" y="384">FW-04</text><text x="640" y="422">FW-05</text>
+        <text x="640" y="460" fill="#4A5164">FW-06</text>
+      </g>
+
+      <!-- version cells: current in cool grey, stale boxed and tinted -->
+      <g font-size="12.5" font-weight="500" fill="#A9B2C6">
+        <text x="724" y="270">8925-9016</text><text x="812" y="270">5124-5642</text><text x="900" y="270">992136</text>
+        <text x="724" y="308">8925-9016</text><text x="812" y="308">5124-5642</text><text x="900" y="308">992136</text>
+        <text x="812" y="346">5124-5642</text><text x="900" y="346">992136</text>
+        <text x="724" y="384">8925-9016</text><text x="812" y="384">5124-5642</text><text x="900" y="384">992136</text>
+        <text x="724" y="422">8925-9016</text>
+        <g fill="#3E4553">
+          <text x="724" y="460">8901-8722</text><text x="812" y="460">5098-5511</text><text x="900" y="460">991804</text>
+        </g>
+      </g>
+
+      <!-- flagged cells -->
+      <g fill="rgba(255,107,125,0.10)" stroke="rgba(255,107,125,0.32)" stroke-width="1">
+        <rect x="718" y="332" width="76" height="20" rx="5"/>
+        <rect x="806" y="408" width="76" height="20" rx="5"/>
+        <rect x="894" y="408" width="58" height="20" rx="5"/>
+      </g>
+      <g font-size="12.5" font-weight="700" fill="#FF97A3">
+        <text x="724" y="346">8907-8801</text>
+        <text x="812" y="422">5098-5511</text><text x="900" y="422">991804</text>
+      </g>
+
+      <!-- status tags: glyph plus wording, never colour alone -->
+      <g font-size="10.5" letter-spacing="0.4" text-anchor="middle">
+        <rect x="993" y="255" width="87" height="21" rx="10.5" fill="rgba(52,211,153,0.10)" stroke="rgba(52,211,153,0.30)"/>
+        <text x="1036" y="269" fill="#34D399">✓ CURRENT</text>
+        <rect x="993" y="293" width="87" height="21" rx="10.5" fill="rgba(52,211,153,0.10)" stroke="rgba(52,211,153,0.30)"/>
+        <text x="1036" y="307" fill="#34D399">✓ CURRENT</text>
+        <rect x="968" y="331" width="112" height="21" rx="10.5" fill="rgba(255,107,125,0.12)" stroke="rgba(255,107,125,0.34)"/>
+        <text x="1024" y="345" fill="#FF97A3">✕ OUT OF DATE</text>
+        <rect x="993" y="369" width="87" height="21" rx="10.5" fill="rgba(52,211,153,0.10)" stroke="rgba(52,211,153,0.30)"/>
+        <text x="1036" y="383" fill="#34D399">✓ CURRENT</text>
+        <rect x="968" y="407" width="112" height="21" rx="10.5" fill="rgba(255,107,125,0.12)" stroke="rgba(255,107,125,0.34)"/>
+        <text x="1024" y="421" fill="#FF97A3">✕ OUT OF DATE</text>
+        <rect x="993" y="445" width="87" height="21" rx="10.5" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.10)"/>
+        <text x="1036" y="459" fill="#5A6275">— IGNORED</text>
+      </g>
+    </g>
+
+    <!-- what it is, and what it looks at -->
+    <g transform="translate(96 528)">
+      <rect x="0" y="0" width="214" height="52" rx="26" fill="url(#pc-pill)"/>
+      <text x="107" y="34" fill="#06231A" font-size="20" font-weight="700" text-anchor="middle">Python · Tkinter</text>
+      <text x="246" y="34" fill="#818BA1" font-size="20" font-weight="500">Apps &amp; Threats · Antivirus · WildFire</text>
+    </g>
+  </g>
+</svg>
