@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="PixlFIT — coach from the data your clients already log">
+  <defs>
+    <radialGradient id="pfsky" cx="24%" cy="-8%" r="92%">
+      <stop offset="0%" stop-color="#241723"/>
+      <stop offset="52%" stop-color="#13141c"/>
+      <stop offset="100%" stop-color="#0B0D12"/>
+    </radialGradient>
+    <linearGradient id="pfpill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF4D5E"/>
+      <stop offset="100%" stop-color="#FF7886"/>
+    </linearGradient>
+    <filter id="pfsoft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="80"/>
+    </filter>
+    <filter id="pflift" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="22" stdDeviation="30" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#pfsky)"/>
+  <circle cx="170" cy="40"  r="270" fill="#FF4D5E" opacity="0.17" filter="url(#pfsoft)"/>
+  <circle cx="1090" cy="610" r="230" fill="#54E0B0" opacity="0.09" filter="url(#pfsoft)"/>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+
+    <!-- mark + wordmark -->
+    <g transform="translate(88 84)">
+      <g transform="scale(1.95)" fill="#FF4D5E">
+        <rect x="11.5" y="2.5"  width="10"   height="5.4" rx="2.2"/>
+        <rect x="6.5"  y="9.3"  width="15"   height="5.4" rx="2.2"/>
+        <rect x="2"    y="16.1" width="19.5" height="5.4" rx="2.2"/>
+      </g>
+      <text x="62" y="30" font-size="40" font-weight="800" letter-spacing="-0.5">
+        <tspan fill="#F4F5F7">Pixl</tspan><tspan fill="#FF4D5E">FIT</tspan>
+      </text>
+      <text x="64" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="12.5" font-weight="700" letter-spacing="5.5" fill="#818BA1">COACH</text>
+    </g>
+
+    <!-- headline: kept narrow so it never runs under the roster card at x=600 -->
+    <text x="88" y="228" font-size="58" font-weight="800" letter-spacing="-1.5" fill="#F4F5F7">Coach from</text>
+    <text x="88" y="292" font-size="58" font-weight="800" letter-spacing="-1.5" fill="#F4F5F7">the data they</text>
+    <text x="88" y="356" font-size="58" font-weight="800" letter-spacing="-1.5" fill="#F4F5F7"><tspan fill="#FF4D5E">already</tspan> log.</text>
+
+    <text x="90" y="406" font-size="21" font-weight="500" fill="#818BA1">Your clients track in PixlFIT —</text>
+    <text x="90" y="436" font-size="21" font-weight="500" fill="#818BA1">you see it the moment they finish.</text>
+
+    <!-- the roster: the thing a coach actually opens -->
+    <g filter="url(#pflift)">
+      <rect x="600" y="150" width="512" height="336" rx="22" fill="#12151D" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="2.2">
+      <text x="624" y="188" fill="#F4F5F7">ROSTER</text>
+      <text x="1088" y="188" fill="#5A6275" text-anchor="end">FLAGGED FIRST</text>
+    </g>
+
+    <!-- rows: avatar, name, a fortnight of sessions, the flag that earned the place -->
+    <g>
+      <!-- 1 -->
+      <line x1="616" y1="206" x2="1096" y2="206" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+      <rect x="624" y="216" width="32" height="32" rx="9" fill="#171B25" stroke="rgba(255,255,255,0.09)"/>
+      <text x="640" y="237" font-size="11" font-weight="800" fill="#818BA1" text-anchor="middle">PJ</text>
+      <text x="670" y="230" font-size="15.5" font-weight="700" fill="#F4F5F7">Pete the Jakey</text>
+      <text x="670" y="247" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#5A6275" letter-spacing="0.5">General health</text>
+      <g fill="#171B25">
+        <rect x="852" y="222" width="6.5" height="18" rx="2" fill="#54E0B0"/>
+        <rect x="863" y="222" width="6.5" height="18" rx="2"/><rect x="874" y="222" width="6.5" height="18" rx="2"/>
+        <rect x="885" y="222" width="6.5" height="18" rx="2"/><rect x="896" y="222" width="6.5" height="18" rx="2"/>
+        <rect x="907" y="222" width="6.5" height="18" rx="2"/>
+      </g>
+      <rect x="962" y="221" width="126" height="21" rx="10.5" fill="rgba(255,77,94,0.12)" stroke="rgba(255,77,94,0.34)"/>
+      <text x="1025" y="235" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FF7886" text-anchor="middle">9 DAYS QUIET</text>
+
+      <!-- 2 -->
+      <line x1="616" y1="264" x2="1096" y2="264" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+      <rect x="624" y="274" width="32" height="32" rx="9" fill="#171B25" stroke="rgba(255,255,255,0.09)"/>
+      <text x="640" y="295" font-size="11" font-weight="800" fill="#818BA1" text-anchor="middle">TM</text>
+      <text x="670" y="288" font-size="15.5" font-weight="700" fill="#F4F5F7">Tam Mullen</text>
+      <text x="670" y="305" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#5A6275" letter-spacing="0.5">Fat loss</text>
+      <g>
+        <rect x="852" y="280" width="6.5" height="18" rx="2" fill="#54E0B0"/>
+        <rect x="863" y="280" width="6.5" height="18" rx="2" fill="rgba(255,197,92,0.28)"/>
+        <rect x="874" y="280" width="6.5" height="18" rx="2" fill="rgba(255,197,92,0.28)"/>
+        <rect x="885" y="280" width="6.5" height="18" rx="2" fill="rgba(255,197,92,0.28)"/>
+        <rect x="896" y="280" width="6.5" height="18" rx="2" fill="rgba(255,197,92,0.28)"/>
+        <rect x="907" y="280" width="6.5" height="18" rx="2" fill="rgba(255,197,92,0.28)"/>
+      </g>
+      <rect x="962" y="279" width="126" height="21" rx="10.5" fill="rgba(255,197,92,0.10)" stroke="rgba(255,197,92,0.30)"/>
+      <text x="1025" y="293" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFC55C" text-anchor="middle">NOT SYNCED · 9d</text>
+
+      <!-- 3 -->
+      <line x1="616" y1="322" x2="1096" y2="322" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+      <rect x="624" y="332" width="32" height="32" rx="9" fill="#171B25" stroke="rgba(255,255,255,0.09)"/>
+      <text x="640" y="353" font-size="11" font-weight="800" fill="#818BA1" text-anchor="middle">WI</text>
+      <text x="670" y="346" font-size="15.5" font-weight="700" fill="#F4F5F7">Winston Ingram</text>
+      <text x="670" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#5A6275" letter-spacing="0.5">Rehab</text>
+      <g fill="#54E0B0">
+        <rect x="852" y="338" width="6.5" height="18" rx="2"/><rect x="863" y="338" width="6.5" height="18" rx="2"/>
+        <rect x="874" y="338" width="6.5" height="18" rx="2"/><rect x="885" y="338" width="6.5" height="18" rx="2" fill="#171B25"/>
+        <rect x="896" y="338" width="6.5" height="18" rx="2"/><rect x="907" y="338" width="6.5" height="18" rx="2"/>
+      </g>
+      <rect x="1000" y="337" width="88" height="21" rx="10.5" fill="rgba(84,224,176,0.10)" stroke="rgba(84,224,176,0.30)"/>
+      <text x="1044" y="351" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#54E0B0" text-anchor="middle">NEW PB</text>
+
+      <!-- 4 -->
+      <line x1="616" y1="380" x2="1096" y2="380" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+      <rect x="624" y="390" width="32" height="32" rx="9" fill="#171B25" stroke="rgba(255,255,255,0.09)"/>
+      <text x="640" y="411" font-size="11" font-weight="800" fill="#818BA1" text-anchor="middle">BI</text>
+      <text x="670" y="404" font-size="15.5" font-weight="700" fill="#F4F5F7">Big Innes</text>
+      <text x="670" y="421" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#5A6275" letter-spacing="0.5">Strength</text>
+      <g fill="#54E0B0">
+        <rect x="852" y="396" width="6.5" height="18" rx="2"/><rect x="863" y="396" width="6.5" height="18" rx="2"/>
+        <rect x="874" y="396" width="6.5" height="18" rx="2"/><rect x="885" y="396" width="6.5" height="18" rx="2"/>
+        <rect x="896" y="396" width="6.5" height="18" rx="2"/><rect x="907" y="396" width="6.5" height="18" rx="2"/>
+      </g>
+      <rect x="962" y="395" width="126" height="21" rx="10.5" fill="rgba(84,224,176,0.10)" stroke="rgba(84,224,176,0.30)"/>
+      <text x="1025" y="409" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#54E0B0" text-anchor="middle">ON PACE · 63d</text>
+    </g>
+
+    <!-- the client keeps their own app: the whole premise, in the footer -->
+    <g transform="translate(88 528)">
+      <rect x="0" y="0" width="196" height="52" rx="26" fill="url(#pfpill)"/>
+      <text x="98" y="34" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">pixlfit.co.uk</text>
+      <text x="228" y="34" fill="#818BA1" font-size="20" font-weight="500">Your clients get the real app, not a portal</text>
+    </g>
+  </g>
+</svg>
