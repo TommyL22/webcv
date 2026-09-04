@@ -1,60 +1,42 @@
 ---
 title: "Mozzy"
-description: "Policy info for Mozzy App"
-pubDate: "August 5 2026"
-kind: "doc"
-tags: ["iOS", "SwiftUI"]
-heroImage: "/ivanti-ticket-report-tool.jpg"
+description: "A poster-led iPhone countdown for the good things ahead — with places, weather, reminders and widgets"
+pubDate: "Sep 4 2026"
+kind: "app"
+tags: ["Swift", "SwiftUI", "WidgetKit", "WeatherKit", "StoreKit"]
+heroImage: "/mozzy.svg"
 ---
-
-Beautiful days ahead.
 
 [Discover Mozzy](#marketing) · [Get support](#support) · [Privacy](#privacy)
 
----
-
 <a id="marketing"></a>
 
-## Marketing
+## ✨ The App
 
-### Something good is coming
+Mozzy is built around a small idea: **the wait should feel like part of the plan.** A holiday, birthday or brilliant weekend is more than a number in a list, so each countdown starts with the image that makes it real.
 
-Mozzy is a modern countdown app for the trips, birthdays, celebrations and plans that make ordinary days feel brighter.
+Choose a poster, add a place and Mozzy turns the nearest moment into an editorial, poster-sized card. Its colours are taken from the artwork; the important detail stays immediate: how long is left, where it is, and what the weather will be like when you arrive.
 
-Instead of reducing an important moment to a plain number, Mozzy gives it a sense of place. Add a photograph, choose a destination and let the colours of the event flow through the app. Your nearest countdown becomes a cinematic poster, while the details remain clear and effortless to scan.
+### 🗺️ A place, not just a date
 
-### Make anticipation visible
+- **Personal posters.** Pick a photograph and make the event recognisably yours.
+- **Destination context.** Search for a place with Apple Maps, open it when needed and see a local WeatherKit forecast.
+- **Reminders that arrive at the right moment.** Pick the lead time and time of day rather than accepting a generic alert.
+- **Built for a glance.** Big, legible countdowns first; the supporting details only when you want them.
 
-Every Mozzy event can include:
+### 🧩 Widgets
 
-- A personal poster selected from your photo library
-- A precise date and category
-- A destination found with Apple Maps
-- Notes and useful event details
-- A configurable local reminder
-- Local weather when a forecast is available
+Every user can put Mozzy on the Home Screen and Lock Screen. Free widgets follow **Next Up** and use a colour treatment distilled from the event poster, so the reading stays clear without needing the original photo.
 
-### Your next moment, at a glance
+**All Inclusive** is a one-time purchase, not a subscription. It removes the three-event limit, enables poster-backed Home Screen widgets, and lets each widget follow a different upcoming event. A holiday on one screen, a birthday on another — or two plans on the same day — all work without the widget guessing.
 
-Mozzy includes Home Screen and Lock Screen widgets for everyone. Free widgets automatically follow **Next Up** and use a colour gradient inspired by the event poster.
+### 🎯 Design notes
 
-With **All Inclusive**, widgets can use the poster itself as a rich, readable background. Each widget can also follow a different event, making it easy to keep a holiday, birthday and weekend away visible at the same time.
+The interaction model is deliberately quiet. The event lives in a pull-down sheet: it opens with its poster at full size, lets the detail scroll over a shaded edge rather than carrying the image away, and dismisses naturally when the moment is done. The globe is treated as a glanceable map, not a competing scroll surface.
 
-### All Inclusive
-
-Mozzy is free for up to three countdowns. **All Inclusive** is a one-time in-app purchase—never a subscription—and unlocks:
-
-- Unlimited countdowns
-- Poster-backed Home Screen widgets
-- Independent event selection for every widget
-
-### Designed for the good things ahead
-
-Mozzy uses modern SwiftUI and Liquid Glass to feel at home on the latest iPhone software. Its interface is spacious, tactile and deliberately restrained, placing the moment—not the app—at the centre.
+Mozzy is local-first by default. There is no account, social feed, advertising or analytics layer between somebody and the things they are looking forward to.
 
 ---
-
-<a id="support"></a>
 
 ## Support
 
@@ -116,8 +98,8 @@ When contacting support, please include your iPhone model, iOS version and a sho
 
 ## Privacy Policy
 
-**Effective date:** 5 August 2026  
-**Last updated:** 5 August 2026
+**Effective date:** 4 September 2026  
+**Last updated:** 4 September 2026
 
 Mozzy is developed by {{DEVELOPER_NAME}} ("we", "us" or "our"). This Privacy Policy explains how information is handled when you use the Mozzy iPhone application.
 
@@ -213,3 +195,22 @@ Questions about privacy can be sent to [{{SUPPORT_EMAIL}}](mailto:{{SUPPORT_EMAI
 
 **Data controller:** {{DEVELOPER_NAME}}  
 **Contact address:** {{POSTAL_ADDRESS}}
+
+---
+
+<!--
+
+## App Store privacy disclosure guidance
+
+This final section is for the developer and may be removed from the public page after completing App Store Connect.
+
+Based on Mozzy's current Release build:
+
+- No developer-operated account, analytics, advertising or backend exists.
+- Events, notes, reminders and posters are stored locally.
+- Apple Maps and WeatherKit receive only transient requests needed to return search, map and forecast results.
+- StoreKit purchases are processed by Apple.
+
+The current build therefore appears consistent with selecting **“No, we do not collect data from this app”** in App Store Connect, provided no additional SDK, logging, hosting or data-retention service is introduced before release. The developer remains responsible for confirming the disclosure against the final binary and Apple's current definitions.
+
+-->
