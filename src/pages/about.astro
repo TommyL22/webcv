@@ -1,51 +1,125 @@
 ---
-import Layout from '../layouts/PortfolioPost.astro';
+import Layout from "../layouts/PortfolioPost.astro";
+import Experience from "../components/Experience.astro";
+import Skills from "../components/Skills.astro";
+import Technologies from "../components/Technologies.astro";
+import SectionHead from "../components/SectionHead.astro";
+import { EMAIL } from "../data/cv";
 ---
 
 <Layout
-	title="About Me"
-	description="Who I am and what I do"
-	pubDate={new Date('September 20 2025')}
-	heroImage="/AboutMe.jpg"
+	title="About"
+	description="How I got from a shop floor to a security team, and what I do with a homelab at the weekend."
+	variant="page"
 >
+	<figure class="portrait">
+		<img
+			src="/AboutMe.jpg"
+			alt="Logos of Glasgow Caledonian University, Currys, Sword Group and the University of Glasgow"
+			width="1536"
+			height="624"
+			loading="eager"
+			decoding="async"
+		/>
+		<figcaption class="mono">Where I've studied and worked</figcaption>
+	</figure>
+
 	<p>
-		I hold a BSc in Cyber Security and Networks from Glasgow Caledonian University (2023), where I gained hands-on experience in 
-		ethical hacking, network security, digital forensics, penetration testing, vulnerability assessment, and programming 
-		(Java, SQL, Python, JavaScript). I also developed skills in Linux administration (RedHat, CentOS) and built a homelab to 
-		experiment with server administration, networking, Docker, Nginx, and Python development.
+		I came to security sideways. I spent my university years on the shop floor at
+		Currys, which sounds like a detour and wasn't — four years of explaining
+		technical things to people who didn't want a technical answer turns out to be
+		most of the job in incident management. I graduated from Glasgow Caledonian in
+		2023 with a BSc in Cyber Security and Networks, and went straight into a NOC.
 	</p>
 
 	<p>
-		Building on my academic training, I've used my homelab to gain extensive hands-on experience with server administration, networking, 
-		and Python development. Through this setup, I have configured web, file, and media servers, and explored technologies such as Docker, 
-		Nginx, Portainer, DNS, DHCP, and VPN. This independent work has deepened my practical skills and my passion for system administration.
+		Network operations taught me the shape of a problem at 3am: what's actually
+		broken, what's noise, and who needs to know. It also taught me how much of the
+		work was repetitive enough to hand to a script, which is where the Python
+		habit started. Moving to the University of Glasgow as a Systems Analyst put me
+		on the other side of that — estate-wide projects, endpoint and identity work,
+		a Windows 11 migration across thousands of machines — and within months I moved
+		into the threat and vulnerability side, which is where I've stayed.
 	</p>
 
 	<p>
-		Alongside my studies, I worked at Currys PC World, where I earned Colleague of the Year within my first six months and became one of the top 
-		salespeople nationwide. I developed strong communication skills, trained new staff, and built a reputation for translating 
-		complex technical concepts into simple, customer-focused solutions. Due to my performance I took on team lead responsibilities, 
-		including supervising my colleagues and managing the store in the absence of senior staff.
+		Outside work I run a homelab, which is the honest answer to how I learn
+		anything. It's a mix of Docker, Nginx, DNS, DHCP and VPN services held
+		together with more Bash than I'd admit to in a code review, and it's where
+		most of the things in my <a href="/portfolio">portfolio</a> started life. If you
+		want to talk about any of it, I'm at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
 	</p>
 
-	<p>
-		My IT career began as a NOC Network Analyst at Sword Ping Network Solutions, where I ranked among the top three 
-		analysts in ticket closures within my first year. I created automation tools in Python, authored the team's knowledge base, 
-		and worked with technologies including SolarWinds, Cisco, Juniper, Fortinet, Meraki, and Palo Alto. I was also trusted 
-		with major incident management due to my client-focused approach and calmness under pressure.
-	</p>
+	<div class="wide" slot="wide">
+		<section class="section">
+			<SectionHead num="01" eyebrow="Experience" title="Career" id="experience" />
+			<Experience />
+		</section>
 
-	<p>
-		Joining University of Glasgow initially as a Systems Analyst, I lead on process improvement, authored the team knowledge base, 
-		and became the top ticket closer within weeks of joining. I've supported large projects such as the university-wide 
-		migration to Windows 11, while working with Intune, Active Directory, SCCM, JAMF, Defender, and mixed OS environments (Windows, Linux, MacOS).
-		I am proud to have been recognised in numerous research papers for my contributions in IT. I was promoted to Threat and Vulnerability Specialist
-		within months of joining due to my proactive approach and dedication to continuous learning.
-	</p>
+		<section class="section">
+			<SectionHead num="02" eyebrow="Capabilities" title="What I work with" id="skills" />
+			<Skills />
+		</section>
 
-	<p>
-		Currently, I'm a Threat and vulnerability Specialist at the University of Glasgow. I work with cyber security toolsets such as Rapid7, Tenable and 
-		Nmap to identify and remediate vulnerabilities across the university's digital estate. I also take on automation and infrastructure duties using Python,
-		PowerShell and Bash to streamline security processes and improve efficiency while maintaining secure servers and services for my team. Keeping up to 
-		date with the latest cyber security trends and threats is a passion of mine and I am always looking for ways to enhance my skills and knowledge in this field.
+		<section class="section">
+			<SectionHead num="03" eyebrow="Stack" title="Tools and platforms" />
+			<Technologies />
+		</section>
+
+		<a class="btn btn--primary cv" href="/thomas-lind-cv.pdf" download>
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M12 3v10.6l3.3-3.3 1.4 1.4L11 17.4 5.3 11.7l1.4-1.4 3.3 3.3V3h2zM5 19h14v2H5v-2z"
+				></path>
+			</svg>
+			Download CV
+		</a>
+	</div>
 </Layout>
+
+<style is:global>
+	/* Rendered through the layout's `wide` slot, i.e. a sibling of .prose rather
+	   than a child, so it fills the grid column with no width calc. The previous
+	   `width: calc(100vw - ...)` did not subtract --rail and scrolled the page
+	   horizontally between 1000 and 1119px. */
+	.wide {
+		font-size: var(--fs-body);
+		line-height: 1.6;
+	}
+
+	.prose .portrait {
+		margin: 0 0 2rem;
+	}
+
+	/* This asset is a wide logo strip (1536x624), not a portrait — so it keeps
+	   its natural ratio full-width rather than being cropped into a float,
+	   which cut off both universities and sliced the wordmarks in half. */
+	.prose .portrait img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1536 / 624;
+		object-fit: cover;
+		border-radius: 10px;
+		box-shadow: inset 0 0 0 1px var(--hairline);
+	}
+
+	.prose .portrait figcaption {
+		margin-top: 0.5rem;
+		font-size: var(--fs-micro);
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--text-muted);
+	}
+
+	.prose .cv {
+		margin-top: 1rem;
+	}
+
+	/* These sections carry their own eyebrow caret, so the prose h2 marker
+	   would be a second amber bar saying the same thing. */
+	.wide h2::before {
+		display: none;
+	}
+
+
+</style>

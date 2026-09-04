@@ -1,8 +1,9 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
-import '../styles/global.css';
-import '../styles/darkmode.css';
+// Global <head>. Imported by every page and layout.
+import "@fontsource-variable/archivo/standard.css";
+import "@fontsource-variable/jetbrains-mono/index.css";
+import "../styles/global.css";
+import { SITE_TITLE } from "../consts";
 
 interface Props {
 	title: string;
@@ -11,38 +12,64 @@ interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
+const { title, description, image = "/og.png" } = Astro.props;
+const pageTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 ---
 
-<!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Font preloads -->
-<link rel="preload" href="/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin />
-<link rel="preload" href="/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin />
+{/*
+  Theme resolution runs in <head>, BEFORE any stylesheet, so a dark-preference
+  visitor never sees a light flash. It only READS storage — writing on every
+  load would permanently pin a visitor's first-visit system preference, so that
+  later switching their OS to dark would be ignored forever. The write lives in
+  the toggle handler alone. With no stored choice the attribute is absent and
+  the prefers-color-scheme media query decides, which is why matchMedia is not
+  needed here at all.
+*/}
+<script is:inline>
+	(() => {
+		try {
+			const stored = localStorage.getItem("theme");
+			if (stored === "dark" || stored === "light") {
+				document.documentElement.dataset.theme = stored;
+			}
+		} catch (e) {
+			/* storage blocked — the media query still resolves the theme */
+		}
+		addEventListener("blur", () =>
+			document.documentElement.classList.add("window-blur"),
+		);
+		addEventListener("focus", () =>
+			document.documentElement.classList.remove("window-blur"),
+		);
+	})();
+</script>
 
-<!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
 
-<!-- Primary Meta Tags -->
-<title>{title}</title>
-<meta name="title" content={title} />
+<title>{pageTitle}</title>
+<meta name="title" content={pageTitle} />
 <meta name="description" content={description} />
+<meta name="author" content="Thomas Lind" />
+<meta name="theme-color" content="#0b0e13" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f1f3f5" media="(prefers-color-scheme: light)" />
 
-<!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_TITLE} />
 <meta property="og:url" content={Astro.url} />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 
-<!-- LinkedIn -->
-<meta property="linkedin:card" content="summary_large_image" />
-<meta property="linkedin:url" content={Astro.url} />
-<meta property="linkedin:title" content={title} />
-<meta property="linkedin:description" content={description} />
-<meta property="linkedin:image" content={new URL(image, Astro.url)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(image, Astro.url)} />

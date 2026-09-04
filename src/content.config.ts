@@ -12,6 +12,11 @@ const portfolio = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     heroImage: z.string().optional(),
+    // Optional, so nothing existing breaks.
+    tags: z.array(z.string()).optional(),
+    kind: z.enum(["tool", "site", "game", "doc"]).optional(),
+    // `contain` letterboxes art that isn't 2:1 instead of stretching it.
+    heroFit: z.enum(["cover", "contain"]).default("cover"),
   }),
 });
 

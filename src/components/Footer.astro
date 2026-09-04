@@ -1,43 +1,199 @@
 ---
+import { SITE_TITLE } from "../consts";
+import { CURRENT_ROLE, CURRENT_ORG, EMAIL, LINKEDIN, GITHUB } from "../data/cv";
+
 const today = new Date();
+const year = today.getFullYear();
+// A real fact, evaluated at build time — which is what earns the console
+// framing rather than merely asserting it.
+const build = today.toISOString().slice(0, 10).replace(/-/g, ".");
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Thomas Lind. All rights reserved.
-	<div class="social-links">
-		<a href="https://www.linkedin.com/in/thomaslind22/" target="_blank">
-				<span class="sr-only">Follow me on LinkedIn</span>
-				<svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
-					<path fill="currentColor" d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.28c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.28h-3v-4.5c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.58h-3v-9h2.89v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.59v4.72z"/>
-				</svg>
-			</a>
-		<a href="https://github.com/tommyl22" target="_blank">
-			<span class="sr-only">Go to my GitHub repo</span>
-			<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github"
-				><path
-					fill="currentColor"
-					d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-				></path></svg
-			>
-		</a>
+	{/* The spine terminates here — the plumb line arriving. Never blinks:
+	    exactly one live caret per page, and it is in the hero. */}
+	<span class="footer__cap" aria-hidden="true"></span>
+
+	<div class="container">
+		<div class="cols">
+			<div class="col">
+				<a class="brand" href="/">
+					<span class="caret brand__caret" aria-hidden="true"></span>
+					{SITE_TITLE}
+				</a>
+				<p class="role">{CURRENT_ROLE}, {CURRENT_ORG}</p>
+				<a class="email mono" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+			</div>
+
+			<nav class="col" aria-label="Site">
+				<h2 class="col__head mono">Site</h2>
+				<a href="/">Home</a>
+				<a href="/portfolio">Portfolio</a>
+				<a href="/about">About</a>
+				<a href="/thomas-lind-cv.pdf" download>CV (PDF)</a>
+			</nav>
+
+			<nav class="col" aria-label="Elsewhere">
+				<h2 class="col__head mono">Elsewhere</h2>
+				<a class="ext" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+						<path
+							fill="currentColor"
+							d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.28c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.28h-3v-4.5c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.58h-3v-9h2.89v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.59v4.72z"
+						></path>
+					</svg>
+					LinkedIn
+				</a>
+				<a class="ext" href={GITHUB} target="_blank" rel="noopener noreferrer">
+					<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+						<path
+							fill="currentColor"
+							d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+						></path>
+					</svg>
+					GitHub
+				</a>
+			</nav>
+		</div>
+
+		<hr class="statusbar__rule" />
+
+		<div class="statusbar mono">
+			<span>© {year} Thomas Lind</span>
+			<span>Build {build} · Astro · Cloudflare Workers</span>
+		</div>
+		<div class="statusbar mono colophon">
+			<span>Set in Archivo, Atkinson Hyperlegible &amp; JetBrains Mono</span>
+		</div>
 	</div>
 </footer>
+
 <style>
 	footer {
-		padding: 2em 1em 6em 1em;
-		text-align: center;
+		position: relative;
+		background: var(--bg);
+		border-top: 1px solid var(--hairline);
+		padding: 48px 0 32px;
+		margin-top: 2rem;
 	}
-	.social-links {
+
+	.footer__cap {
+		position: absolute;
+		top: -5px;
+		left: max(var(--gutter), calc(50% - var(--container) / 2 + var(--gutter)));
+		width: 6px;
+		height: 10px;
+		background: var(--accent);
+		border-radius: 1px;
+	}
+
+	.cols {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr 1fr;
+		gap: 32px;
+	}
+
+	.col {
 		display: flex;
-		justify-content: center;
-		gap: 1em;
-		margin-top: 1em;
+		flex-direction: column;
+		align-items: flex-start;
 	}
-	.social-links a {
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 16px;
+		color: var(--text);
 		text-decoration: none;
-		color: rgb(var(--gray));
 	}
-	.social-links a:hover {
-		color: rgb(var(--gray-dark));
+
+	.brand__caret {
+		width: 6px;
+		height: 10px;
+		margin: 0;
+		color: var(--accent);
+	}
+
+	.role {
+		margin: 0.6rem 0 0.4rem;
+		font-size: var(--fs-sm);
+		color: var(--text-muted);
+	}
+
+	.email {
+		font-size: var(--fs-meta);
+		color: var(--accent);
+		text-decoration: none;
+	}
+
+	.email:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.col__head {
+		margin: 0 0 0.5rem;
+		font-size: var(--fs-label);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.09em;
+		color: var(--text-muted);
+	}
+
+	.col a:not(.brand):not(.email) {
+		padding: 6px 0;
+		font-size: var(--fs-sm);
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	.col a:not(.brand):not(.email):hover {
+		color: var(--accent);
+	}
+
+	/* Icon plus a visible LABEL — a bare icon in a footer is a guessing game
+	   and a small tap target. */
+	.ext {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.ext svg {
+		flex: none;
+		color: var(--text-muted);
+	}
+
+	.statusbar__rule {
+		border: 0;
+		height: 1px;
+		background: var(--hairline);
+		margin: 24px 0 12px;
+	}
+
+	.statusbar {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 8px;
+		font-size: var(--fs-micro);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--text-muted);
+	}
+
+	.colophon {
+		margin-top: 6px;
+	}
+
+	@media (max-width: 767px) {
+		.cols {
+			grid-template-columns: 1fr;
+			gap: 28px;
+		}
 	}
 </style>

@@ -1,38 +1,106 @@
 ---
+// Every inline style and both inline onmouseover/onmouseout handlers are gone.
+// Inline handlers bypass prefers-reduced-motion and break under any future CSP
+// — a poor look on a security specialist's own site.
 const technologies = [
-  { name: "Cisco", img: "/tech/cisco.png", alt: "Cisco" },
-  { name: "Palo Alto", img: "/tech/palo-alto.png", alt: "Palo Alto" },
-  { name: "Defender", img: "/tech/defender.png", alt: "Defender" },
-  { name: "Rapid7", img: "/tech/rapid7.png", alt: "Rapid7" },
-  { name: "Linux", img: "/tech/linux.png", alt: "Linux" },
-  { name: "Docker", img: "/tech/docker.png", alt: "Docker" },
-  { name: "Python", img: "/tech/python.png", alt: "Python" },
-  { name: "Azure", img: "/tech/azure.png", alt: "Azure" },
-  { name: "M365", img: "/tech/m365.png", alt: "M365" },
+	{ name: "Cisco", img: "/tech/cisco.png" },
+	{ name: "Palo Alto", img: "/tech/palo-alto.png" },
+	{ name: "Defender", img: "/tech/defender.png" },
+	{ name: "Rapid7", img: "/tech/rapid7.png" },
+	{ name: "Linux", img: "/tech/linux.png" },
+	{ name: "Docker", img: "/tech/docker.png" },
+	{ name: "Python", img: "/tech/python.png" },
+	{ name: "Azure", img: "/tech/azure.png" },
+	{ name: "Microsoft 365", img: "/tech/m365.png" },
 ];
 ---
-<section style="margin-top: 4em;">
-  <div style="
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.2em;
-    justify-items: center;
-    align-items: center;
-    ">
-    {technologies.map(tech => (
-      <div class="tech-card" style="
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 14px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        padding: 1.5em;
-        min-width: 180px;
-        min-height: 120px;
-        transition: transform 0.15s;
-      " onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-        <img src={tech.img} alt={tech.alt} style="max-width: 140px; max-height: 90px; display: block; margin: 0 auto;" />
-      </div>
-    ))}
-  </div>
-</section>
+
+<ul class="stack">
+	{
+		technologies.map((tech, i) => (
+			<li class="tech">
+				<img
+					class="tech__img"
+					src={tech.img}
+					alt=""
+					width="88"
+					height="40"
+					loading={i < 3 ? "eager" : "lazy"}
+					decoding="async"
+				/>
+				<span class="tech__name mono">{tech.name}</span>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	/* A ruled plate with no border-collapse fuss: each tile draws its own 1px
+	   outline, and the 1px gap means adjacent outlines share the same line.
+	   The plate background is --surface rather than --hairline so that a
+	   trailing row of empty cells stays invisible instead of rendering as a
+	   grey block. */
+	.stack {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+		gap: 1px;
+		background: var(--surface);
+		border: 1px solid var(--hairline);
+		border-radius: 8px;
+		overflow: hidden;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.tech {
+		background: var(--surface);
+		outline: 1px solid var(--hairline);
+		min-height: 108px;
+		display: grid;
+		place-items: center;
+		align-content: center;
+		gap: 10px;
+		padding: 16px;
+		transition: background-color var(--dur-1) var(--ease);
+	}
+
+	.tech:hover {
+		background: var(--surface-hover);
+	}
+
+	/* THE VANISHING-LOGO FIX.
+	   Dark-ink transparent PNGs used to sit on a card that dark mode flipped to
+	   a dark grey while the artwork stayed dark — so Cisco, Palo Alto, Rapid7
+	   and Defender effectively disappeared. Reducing each mark to a single-ink
+	   silhouette that inherits the theme makes legibility structural rather
+	   than something to re-check by eye every time the palette moves. Brand
+	   colour is revealed on hover. */
+	.tech__img {
+		width: 88px;
+		height: 40px;
+		object-fit: contain;
+		filter: brightness(0) saturate(100%) invert(var(--logo-invert));
+		opacity: 0.74;
+		transition:
+			filter var(--dur-2) var(--ease),
+			opacity var(--dur-2) var(--ease);
+	}
+
+	.tech:hover .tech__img,
+	.tech:focus-within .tech__img {
+		filter: none;
+		opacity: 1;
+	}
+
+	/* The name finally renders — and becomes the accessible name, which is why
+	   the images are alt="". A logo beside its own wordmark is redundant. */
+	.tech__name {
+		font-size: var(--fs-micro);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--text-muted);
+		text-align: center;
+	}
+</style>

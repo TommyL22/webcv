@@ -1,0 +1,359 @@
+---
+import { ROLES, EDUCATION, CERTIFICATIONS, type Role } from "../data/cv";
+
+interface Props {
+	limit?: number;
+	credentials?: boolean;
+}
+const { limit, credentials = true } = Astro.props;
+
+const roles = limit ? ROLES.slice(0, limit) : ROLES;
+
+// Fold consecutive roles at the same employer into one group. This is what
+// makes the promotion legible — a flat list of four jobs reads as churn.
+const groups: { org: string; roles: Role[] }[] = [];
+for (const role of roles) {
+	const last = groups[groups.length - 1];
+	if (last && last.org === role.org) last.roles.push(role);
+	else groups.push({ org: role.org, roles: [role] });
+}
+---
+
+<div class="tl">
+	{
+		groups.map((group) => (
+			<section class="tl__group">
+				<h3 class="tl__org">{group.org}</h3>
+
+				{group.roles.map((role, i) => (
+					<>
+						{i > 0 && (
+							<div class="row promo">
+								<div class="row__date" />
+								<div class="row__rail row__rail--promo" />
+								<p class="row__body promo__label mono">Promoted</p>
+							</div>
+						)}
+
+						<article class="row entry">
+							<p class="row__date mono">
+								<span>{role.from} —</span>
+								<span>{role.to === "Present" ? "Present" : role.to}</span>
+							</p>
+
+							<div class="row__rail">
+								<span
+									class:list={["node", { "node--now": role.current }]}
+									aria-hidden="true"
+								/>
+							</div>
+
+							<div class="row__body">
+								<h4 class="entry__title">
+									{role.current && <span class="sr-only">Current role. </span>}
+									{role.title}
+									{role.current && <span class="tag mono">Current</span>}
+								</h4>
+								<p class="entry__summary">{role.summary}</p>
+
+								<ul class="entry__points">
+									{role.highlights.map((h) => (
+										<li>
+											<span>{h}</span>
+										</li>
+									))}
+								</ul>
+
+								{role.stack.length > 0 && (
+									<ul class="entry__stack">
+										{role.stack.map((s) => (
+											<li>
+												<span class="chip chip--sm">{s}</span>
+											</li>
+										))}
+									</ul>
+								)}
+							</div>
+						</article>
+					</>
+				))}
+			</section>
+		))
+	}
+</div>
+
+{
+	credentials && (
+		<section class="creds-wrap">
+			<h3 class="creds__head">Education &amp; certifications</h3>
+			<div class="creds">
+			{EDUCATION.map((e) => (
+				<article class="card cred">
+					<p class="cred__kicker mono">Education</p>
+					<h4 class="cred__title">{e.title}</h4>
+					<p class="cred__meta mono">
+						{e.org} · {e.year}
+					</p>
+				</article>
+			))}
+			{CERTIFICATIONS.map((c) => (
+				<article class="card cred">
+					<p class="cred__kicker mono">Certification</p>
+					<h4 class="cred__title">{c.title}</h4>
+					<p class="cred__meta mono">
+						{c.org} · {c.year}
+					</p>
+				</article>
+			))}
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.tl__group {
+		margin-bottom: 0.5rem;
+	}
+
+	.tl__org {
+		margin: 0 0 0.75rem;
+		padding-left: calc(8.5rem + 1.5rem + 1px);
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: var(--fs-h4);
+		color: var(--text);
+	}
+
+	.row {
+		display: grid;
+		grid-template-columns: 8.5rem 1px minmax(0, 1fr);
+		column-gap: 1.5rem;
+	}
+
+	.row__date {
+		display: flex;
+		flex-direction: column;
+		text-align: right;
+		font-size: var(--fs-meta);
+		font-weight: 500;
+		line-height: 1.4;
+		color: var(--text-muted);
+		margin: 0;
+		padding-top: 0.1rem;
+	}
+
+	/* A real 1px column, so the rail runs unbroken between entries and reads
+	   as a continuation of the page spine. */
+	.row__rail {
+		position: relative;
+		background: var(--hairline);
+	}
+
+	.row__body {
+		padding-bottom: 2rem;
+		min-width: 0;
+	}
+
+	/* THE CARET, third scale: a cursor parked on the line. */
+	.node {
+		position: absolute;
+		top: 0.15rem;
+		left: 0;
+		transform: translateX(-4px);
+		width: 9px;
+		height: 15px;
+		border-radius: 2px;
+		background: var(--bg);
+		border: 1px solid var(--line-strong);
+	}
+
+	.node--now {
+		background: var(--accent);
+		border-color: var(--accent);
+		box-shadow: 0 0 0 4px var(--accent-soft);
+	}
+
+	.entry__title {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin: 0 0 0.15rem;
+		font-size: var(--fs-h4);
+	}
+
+	/* Redundant encoding — the amber node is never the only cue that this is
+	   the current role. Chip + "Present" in the gutter + sr-only text. */
+	.tag {
+		font-size: var(--fs-micro);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		padding: 3px 7px;
+		border-radius: 4px;
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+
+	.entry__summary {
+		margin: 0 0 0.6rem;
+		font-size: var(--fs-sm);
+		color: var(--text-muted);
+	}
+
+	.entry__points {
+		list-style: none;
+		margin: 0 0 0.75rem;
+		padding-left: 1.25rem;
+	}
+
+	.entry__points li {
+		position: relative;
+		color: var(--line-strong);
+		margin-bottom: 0.3rem;
+	}
+
+	.entry__points li span {
+		color: var(--text-muted);
+		font-size: var(--fs-sm);
+	}
+
+	/* THE CARET, fourth scale. */
+	.entry__points li::before {
+		content: "";
+		position: absolute;
+		left: -1.25rem;
+		top: 0.55em;
+		width: 4px;
+		height: 7px;
+		background: currentColor;
+		border-radius: 1px;
+	}
+
+	.entry__stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.chip--sm {
+		font-size: var(--fs-micro);
+		padding: 4px 7px;
+	}
+
+	/* THE PROMOTION — the strongest fact on this CV, made structural. */
+	.row__rail--promo {
+		background: var(--accent);
+	}
+
+	.promo .row__body {
+		padding-bottom: 0.75rem;
+	}
+
+	.promo__label {
+		margin: 0;
+		font-size: var(--fs-micro);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--accent);
+		line-height: 1;
+		padding: 0.35rem 0 0.6rem;
+	}
+
+	.creds-wrap {
+		margin-top: 1.5rem;
+	}
+
+	.creds__head {
+		margin: 0 0 0.75rem;
+		font-size: var(--fs-h4);
+	}
+
+	.creds {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 16px;
+	}
+
+	.cred {
+		padding: 16px 18px;
+	}
+
+	.cred__kicker {
+		margin: 0 0 0.35rem;
+		font-size: var(--fs-micro);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--text-muted);
+	}
+
+	.cred__title {
+		margin: 0 0 0.25rem;
+		font-size: var(--fs-lead);
+	}
+
+	.cred__meta {
+		margin: 0;
+		font-size: var(--fs-meta);
+		color: var(--text-muted);
+	}
+
+	@media (max-width: 767px) {
+		.row {
+			grid-template-columns: 1px minmax(0, 1fr);
+			column-gap: 1rem;
+			margin-left: 12px;
+		}
+
+		.tl__org {
+			padding-left: calc(12px + 1rem + 1px);
+		}
+
+		/* Date moves above the title as its own line. */
+		.row__date {
+			grid-column: 2;
+			grid-row: 1;
+			flex-direction: row;
+			gap: 0.3rem;
+			text-align: left;
+			font-size: var(--fs-label);
+			padding-top: 0;
+			margin-bottom: 0.3rem;
+		}
+
+		.row__rail {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+
+		.row__body {
+			grid-column: 2;
+			grid-row: 2;
+		}
+
+		.promo .row__date {
+			display: none;
+		}
+
+		.promo .row__body {
+			grid-row: 1 / span 2;
+		}
+
+		.node {
+			width: 7px;
+			height: 12px;
+			transform: translateX(-3px);
+		}
+	}
+
+	@media (max-width: 619px) {
+		.creds {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

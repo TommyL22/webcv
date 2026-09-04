@@ -1,0 +1,115 @@
+---
+import { SKILLS } from "../data/cv";
+
+interface Props {
+	limit?: number;
+}
+const { limit } = Astro.props;
+const groups = limit ? SKILLS.slice(0, limit) : SKILLS;
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<div class="skills">
+	{
+		groups.map((g) => (
+			<article class="card group">
+				<header class="group__head">
+					<h3 class="group__label">{g.label}</h3>
+					<span class="mono group__count" aria-hidden="true">{pad(g.items.length)}</span>
+				</header>
+				<hr class="group__rule" />
+				<ul class="group__chips">
+					{g.items.map((item) => {
+						const core = g.core?.includes(item);
+						return (
+							<li>
+								<span class:list={["chip", { "chip--core": core }]}>
+									{item}
+									{core && <span class="sr-only"> — daily driver</span>}
+								</span>
+							</li>
+						);
+					})}
+				</ul>
+			</article>
+		))
+	}
+</div>
+
+<p class="legend mono">
+	<span class="legend__bar" aria-hidden="true"></span>
+	daily driver · everything else: working knowledge
+</p>
+
+<style>
+	.skills {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 16px;
+	}
+
+	.group {
+		padding: 20px;
+	}
+
+	.group__head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.group__label {
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 16px;
+		letter-spacing: -0.01em;
+		color: var(--text);
+	}
+
+	.group__count {
+		font-size: var(--fs-meta);
+		font-weight: 500;
+		color: var(--text-muted);
+	}
+
+	.group__rule {
+		border: 0;
+		height: 1px;
+		background: var(--hairline);
+		margin: 12px 0;
+	}
+
+	.group__chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.legend {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 1.25rem 0 0;
+		font-size: var(--fs-micro);
+		color: var(--text-muted);
+	}
+
+	.legend__bar {
+		display: inline-block;
+		width: 2px;
+		height: 10px;
+		background: var(--accent);
+		border-radius: 1px;
+	}
+
+	@media (max-width: 619px) {
+		.skills {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,17 +1,34 @@
 ---
 interface Props {
 	date: Date;
+	format?: "long" | "iso";
 }
 
-const { date } = Astro.props;
+const { date, format = "long" } = Astro.props;
+
+// Frontmatter dates like "Sep 4 2026" are parsed by z.coerce.date() as LOCAL
+// midnight. Formatting them in UTC therefore renders the previous day whenever
+// the build machine is ahead of UTC — every British summer, for instance. These
+// are calendar dates, not instants, so read back the same local components they
+// were parsed from.
+const y = date.getFullYear();
+const m = date.getMonth();
+const d = date.getDate();
+const pad = (n: number) => String(n).padStart(2, "0");
+const machine = `${y}-${pad(m + 1)}-${pad(d)}`;
+
+const long = new Date(Date.UTC(y, m, d)).toLocaleDateString("en-GB", {
+	year: "numeric",
+	month: "long",
+	day: "numeric",
+	timeZone: "UTC",
+});
 ---
 
-<time datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString('en-us', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
-		})
-	}
-</time>
+{
+	format === "iso" ? (
+		<time datetime={machine}>{machine.replace(/-/g, ".")}</time>
+	) : (
+		<time datetime={machine}>{long}</time>
+	)
+}

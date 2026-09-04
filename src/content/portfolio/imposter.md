@@ -2,10 +2,10 @@
 title: "Imposter"
 description: "Party game for one shared screen and everyone's phones, running on a Raspberry Pi or Cloudflare Workers from the same code"
 pubDate: "Sep 4 2026"
+kind: "game"
+tags: ["Cloudflare Workers", "WebSockets", "Node"]
 heroImage: "/imposter.svg"
 ---
-
-# 🕵️ Imposter
 
 A party game for one shared screen and everyone's phones. Everyone gets the same secret word (say, **Spider‑Man**) — except the **imposter**, who gets nothing, a hint ("web"), or just the category ("Superheroes"). Players take turns saying one word each to prove they know the secret without giving it away. After a couple of rounds, everyone votes.
 

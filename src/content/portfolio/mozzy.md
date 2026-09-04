@@ -2,10 +2,10 @@
 title: "Mozzy"
 description: "Policy info for Mozzy App"
 pubDate: "August 5 2026"
+kind: "doc"
+tags: ["iOS", "SwiftUI"]
 heroImage: "/ivanti-ticket-report-tool.jpg"
 ---
-
-# Mozzy
 
 Beautiful days ahead.
 

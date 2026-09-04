@@ -2,6 +2,8 @@
 title: "Ivanti Ticket Report Tool"
 description: "Data visualisation and reporting tool to be used with Ivanti ticketing system"
 pubDate: "Aug 28 2025"
+kind: "tool"
+tags: ["Python", "Tkinter", "Reporting"]
 heroImage: "/ivanti-ticket-report-tool.jpg"
 ---
 
@@ -64,7 +66,7 @@ Incident, Status, Customer, Department, Summary, Description, Resolution, Servic
 
 ## Screenshots
 
-<img width="2000" height="1347" alt="IvantiTIcketReportTool" src="/IvantiTicketReportTool.png">
+<img width="1536" height="1024" alt="The Ivanti Ticket Report Tool interface, showing ticket age analysis and owner activity charts" src="/ivanti-ticket-report-tool.jpg">
 
 
 ## License

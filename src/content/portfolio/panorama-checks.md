@@ -2,10 +2,10 @@
 title: "Panorama Checks"
 description: "Tool to check the Wildfire, Apps & Threats and Anti-virus versions of Panorama Firewall nodes "
 pubDate: "Nov 20 2024"
+kind: "tool"
+tags: ["Python", "Palo Alto", "Automation"]
 heroImage: "/panorama-checks.jpg"
 ---
-
-# Panorama Checks Tool
 
 A simple **Tkinter-based GUI tool** for checking update statuses on **Palo Alto Panorama Firewalls**.  
 This utility helps network administrators quickly identify devices with outdated security content (Apps & Threats, Antivirus, and Wildfire signatures) based on CSV exports.

@@ -1,7 +1,6 @@
 ---
-import { type CollectionEntry, getCollection } from 'astro:content';
+import { type CollectionEntry, getCollection, render } from 'astro:content';
 import PortfolioPost from '../../layouts/PortfolioPost.astro';
-import { render } from 'astro:content';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('portfolio');
@@ -16,6 +15,6 @@ const post = Astro.props;
 const { Content } = await render(post);
 ---
 
-<PortfolioPost {...post.data}>
+<PortfolioPost {...post.data} slug={post.id}>
 	<Content />
 </PortfolioPost>

@@ -1,9 +1,27 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Technologies from '../components/Technologies.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Technologies from "../components/Technologies.astro";
+import Skills from "../components/Skills.astro";
+import Experience from "../components/Experience.astro";
+import SectionHead from "../components/SectionHead.astro";
+import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+import {
+	CURRENT_ROLE,
+	CURRENT_ORG,
+	LOCATION,
+	EMAIL,
+	EDUCATION,
+	CERTIFICATIONS,
+} from "../data/cv";
+
+const status = [
+	{ k: "Role", v: CURRENT_ROLE },
+	{ k: "Based", v: LOCATION },
+	{ k: "Cert", v: `${CERTIFICATIONS[0].title}, ${CERTIFICATIONS[0].year}` },
+	{ k: "Edu", v: `BSc Cyber Security & Networks, ${EDUCATION[0].year}` },
+];
 ---
 
 <!doctype html>
@@ -12,48 +30,305 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
+		<a class="skip" href="#main">Skip to content</a>
 		<Header />
-		<main>
-			<h1 style="font-family: monospace; text-align: center;">
-				&gt;Hello!<span id="blinking-cursor" style="display:inline-block;">_</span>
-			</h1>
-			<style>
-				#blinking-cursor {
-					animation: blink 1.2s steps(2, start) infinite;
-				}
-				@keyframes blink {
-					0%, 49% { opacity: 1; }
-					50%, 100% { opacity: 0; }
-				}
-			</style>
-			<p style="text-align: center;">
-				Welcome to my CV built with JavaScript, HTML, CSS and Astro. 
-				This site is a simple and portfolio to showcase my skills and experience.
-				I am a Threat and vulnerability Specialist at the University of Glasgow.
-				Experience in Network Analysis, System Administration, IT Support, Cyber Security and Software Development.
-				Holding ITIL 4 Foundation as of 2025 and keen to expand my knowledge.
-			</p>
-			<p style="text-align: center;">
-				With expertise in Automation, Service Delivery, and large scale projects I assist orginisations
-				in improving their IT infrastructure and security posture. 
-				Consultancy servises are cost-effective with dynamic fees based on the project scope and requirements.
-				I can be easily reached via <a href="mailto:me@tommyl22.com"><code>me@tommyl22.com</code></a>.
-				I am always open to discussing new opportunities and collaborations.
-			</p>
-			<p style="text-align: center;">
-				Click below to download my CV in PDF format:
-			</p>
-			<div style="display: flex; justify-content: center; margin: 2em 0;">
-				<a href="/Thomas Lind CV.pdf" download>
-					<img src="/download.svg" alt="Download CV" width="96" height="96" style="display: block;" />
-				</a>
+		<main id="main" tabindex="-1">
+			<div class="shell">
+				<span class="spine" aria-hidden="true"></span>
+				<div class="shell__rail"></div>
+
+				<div class="shell__main">
+					<!-- ROW 1 — THE READOUT PANEL -->
+					<section class="readout panel power-on">
+						<p class="ident mono" aria-hidden="true">{`Thomas Lind — ${LOCATION}`}</p>
+
+						<h1 class="cue">
+							<span class="sr-only">Hello — I'm Thomas Lind</span>
+							<span class="cue__chev" aria-hidden="true">&gt;</span><span
+								class="cue__word"
+								aria-hidden="true">Hello!</span
+							><span
+								class="caret caret--live"
+								id="blinking-cursor"
+								aria-hidden="true"></span>
+						</h1>
+
+						<p class="subline mono">{CURRENT_ROLE} · {CURRENT_ORG}</p>
+					</section>
+
+					<!-- ROW 2 — PROSE + STATUS -->
+					<div class="intro">
+						<div class="intro__copy">
+							<p class="lead">
+								I find and fix the weak points in a university's digital estate —
+								scanning, triaging and remediating vulnerabilities across
+								thousands of devices, then automating the parts that shouldn't
+								need a person.
+							</p>
+							<p class="muted">
+								My background runs from network operations to systems analysis to
+								security, so I tend to see a vulnerability and the infrastructure
+								it lives in as the same problem. Most of what I build is Python,
+								PowerShell and Bash pointed at work nobody should be doing by
+								hand.
+							</p>
+						</div>
+
+						<aside class="card status" aria-label="At a glance">
+							<p class="status__head mono">Status</p>
+							<hr class="status__rule" />
+							<dl class="status__list">
+								{
+									status.map((row) => (
+										<div class="status__row">
+											<dt class="mono">{row.k}</dt>
+											<span class="status__leader" aria-hidden="true" />
+											<dd class="mono">{row.v}</dd>
+										</div>
+									))
+								}
+							</dl>
+						</aside>
+					</div>
+
+					<!-- ROW 3 — ACTIONS -->
+					<div class="actions">
+						<a class="btn btn--primary" href="/thomas-lind-cv.pdf" download>
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<path
+									d="M12 3v10.6l3.3-3.3 1.4 1.4L11 17.4 5.3 11.7l1.4-1.4 3.3 3.3V3h2zM5 19h14v2H5v-2z"
+								></path>
+							</svg>
+							Download CV
+						</a>
+						<a class="btn btn--ghost" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+					</div>
+
+					<!-- CAPABILITIES -->
+					<section class="section">
+						<SectionHead num="01" eyebrow="Capabilities" title="What I work with" />
+						<Skills />
+					</section>
+
+					<!-- EXPERIENCE -->
+					<section class="section">
+						<SectionHead num="02" eyebrow="Experience" title="Where I've worked" />
+						<Experience limit={2} credentials={false} />
+						<a class="more mono" href="/about#experience">Full history →</a>
+					</section>
+
+					<!-- STACK -->
+					<section class="section">
+						<SectionHead num="03" eyebrow="Stack" title="Tools and platforms" />
+						<Technologies />
+					</section>
+				</div>
 			</div>
-			<p style="text-align: center;">
-				Feel free to follow me from the links in the header or footer.
-				I can be found on LinkedIn and GitHub.
-			</p>
-			<Technologies />
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.readout {
+		position: relative;
+		background: var(--bg);
+		color: var(--text);
+		border: 1px solid var(--hairline);
+		border-radius: 10px;
+		padding: clamp(1.75rem, 4.5vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
+		min-height: 220px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		max-width: 900px;
+		margin-top: clamp(2rem, 5vw, 3.5rem);
+	}
+
+	.ident {
+		position: absolute;
+		top: 1rem;
+		right: 1.25rem;
+		margin: 0;
+		font-size: var(--fs-micro);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--text-muted);
+	}
+
+	.cue {
+		margin: 0;
+		font-size: var(--fs-hero);
+		line-height: 0.95;
+		white-space: nowrap;
+		color: var(--text);
+		letter-spacing: 0;
+	}
+
+	/* Demoted and lifted so it reads as a shell prompt rather than a typo.
+	   This looks wrong in the editor and correct in the browser. */
+	.cue__chev {
+		font-family: var(--font-mono);
+		font-weight: 500;
+		font-size: 0.58em;
+		vertical-align: 0.3em;
+		margin-right: 0.06em;
+		color: var(--signal-dim);
+	}
+
+	.cue__word {
+		font-family: var(--font-display);
+		font-weight: 700;
+		letter-spacing: -0.035em;
+	}
+
+	.subline {
+		margin: 0.9rem 0 0;
+		font-size: var(--fs-sm);
+		font-weight: 500;
+		letter-spacing: 0.02em;
+		color: var(--text-muted);
+	}
+
+	.intro {
+		display: grid;
+		grid-template-columns: minmax(0, 58ch) 1fr;
+		gap: clamp(2rem, 4vw, 4rem);
+		margin-top: 2rem;
+	}
+
+	.lead {
+		font-size: var(--fs-lead);
+		color: var(--text);
+	}
+
+	.muted {
+		color: var(--text-muted);
+		margin-bottom: 0;
+	}
+
+	.status {
+		padding: 20px;
+		align-self: start;
+	}
+
+	.status__head {
+		margin: 0;
+		font-size: var(--fs-label);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.09em;
+		color: var(--text-muted);
+	}
+
+	.status__rule {
+		border: 0;
+		height: 1px;
+		background: var(--hairline);
+		margin: 10px 0 12px;
+	}
+
+	.status__list {
+		margin: 0;
+	}
+
+	.status__row {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		font-size: var(--fs-meta);
+		margin-bottom: 8px;
+	}
+
+	.status__row:last-child {
+		margin-bottom: 0;
+	}
+
+	.status__row dt {
+		color: var(--text-muted);
+		text-transform: uppercase;
+		letter-spacing: 0.09em;
+		font-size: var(--fs-micro);
+		flex: none;
+	}
+
+	.status__leader {
+		flex: 1 1 auto;
+		border-bottom: 1px dotted var(--hairline);
+		transform: translateY(-2px);
+		min-width: 8px;
+	}
+
+	.status__row dd {
+		margin: 0;
+		color: var(--text);
+		text-align: right;
+		flex: none;
+		max-width: 62%;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 2rem;
+	}
+
+	.more {
+		display: inline-block;
+		margin-top: 1.25rem;
+		font-size: var(--fs-meta);
+		font-weight: 500;
+		letter-spacing: 0.02em;
+		color: var(--accent);
+		text-decoration: none;
+	}
+
+	.more:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	/* POWER-ON — first paint only, CSS-only, no layout shift. */
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	.power-on .ident,
+	.power-on .cue,
+	.power-on .subline {
+		animation: rise var(--dur-3) var(--ease) both;
+	}
+	.power-on .ident {
+		animation-delay: 60ms;
+	}
+	.power-on .cue {
+		animation-delay: 120ms;
+	}
+	.power-on .subline {
+		animation-delay: 180ms;
+	}
+
+	@media (max-width: 899px) {
+		.intro {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 519px) {
+		.ident {
+			display: none;
+		}
+		.actions .btn {
+			flex: 1 1 100%;
+		}
+	}
+</style>

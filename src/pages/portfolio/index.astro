@@ -1,110 +1,267 @@
 ---
-import BaseHead from '../../components/BaseHead.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
-import { getCollection } from 'astro:content';
-import FormattedDate from '../../components/FormattedDate.astro';
+import BaseHead from "../../components/BaseHead.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import FormattedDate from "../../components/FormattedDate.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import { SITE_TITLE } from "../../consts";
+import { getCollection } from "astro:content";
 
-const posts = (await getCollection('portfolio')).sort(
+const posts = (await getCollection("portfolio")).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+
+const description =
+	"Tools, sites and side projects — security automation, reporting tooling and things built for fun.";
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--accent));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
+		<BaseHead title="Portfolio" description={description} />
 	</head>
 	<body>
+		<a class="skip" href="#main">Skip to content</a>
 		<Header />
-		<main>
-			<section>
-				<ul>
-					{
-						posts.map((post) => (
-							<li>
-								<a href={`/portfolio/${post.id}/`}>
-									<img width={720} height={360} src={post.data.heroImage} alt="" />
-									<h4 class="title">{post.data.title}</h4>
-									<p class="date">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
+		<main id="main" tabindex="-1">
+			<div class="shell">
+				<span class="spine" aria-hidden="true"></span>
+				<div class="shell__rail"></div>
+
+				<div class="shell__main">
+					<div class="top">
+						<SectionHead num="01" eyebrow="Portfolio" title="Selected work" />
+					</div>
+
+					<ul class="grid">
+						{
+							posts.map((post, i) => (
+								<li class:list={["card item", { "item--feature": i === 0 }]}>
+									<div class="item__frame">
+										<img
+											class:list={["item__img", `fit-${post.data.heroFit}`]}
+											src={post.data.heroImage}
+											alt=""
+											width="720"
+											height="405"
+											loading={i < 2 ? "eager" : "lazy"}
+											decoding="async"
+										/>
+										<span class="caret item__caret" aria-hidden="true" />
+									</div>
+
+									<div class="item__body">
+										<p class="item__meta mono">
+											<FormattedDate date={post.data.pubDate} format="iso" />
+											{post.data.kind && (
+												<>
+													<span aria-hidden="true">·</span>
+													<span class="kind">{post.data.kind}</span>
+												</>
+											)}
+										</p>
+										<h3 class="item__title">
+											<a class="item__link" href={`/portfolio/${post.id}/`}>
+												{post.data.title}
+											</a>
+										</h3>
+										<p class="item__desc">{post.data.description}</p>
+									</div>
+
+									<span class="item__wipe" aria-hidden="true" />
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.top {
+		padding-top: clamp(1.75rem, 4vw, 2.75rem);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+		gap: 20px;
+		list-style: none;
+		margin: 0 0 3rem;
+		padding: 0;
+	}
+
+	.item {
+		position: relative;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		transition:
+			border-color var(--dur-1) var(--ease),
+			background-color var(--dur-1) var(--ease);
+	}
+
+	.item:hover,
+	.item:focus-within {
+		border-color: var(--line-strong);
+		background: var(--surface-hover);
+	}
+
+	.item__frame {
+		position: relative;
+		overflow: hidden;
+		box-shadow: inset 0 0 0 1px var(--hairline);
+	}
+
+	.item__img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		transition: transform var(--dur-3) var(--ease);
+	}
+
+	.fit-cover {
+		object-fit: cover;
+	}
+
+	.fit-contain {
+		object-fit: contain;
+		background: var(--surface-alt);
+		padding: 10px;
+	}
+
+	.item:hover .item__img {
+		transform: scale(1.03);
+	}
+
+	/* THE CARET, fifth scale. */
+	.item__caret {
+		position: absolute;
+		top: 10px;
+		left: 12px;
+		width: 4px;
+		height: 7px;
+		margin: 0;
+		color: var(--accent);
+		opacity: 0;
+		transition: opacity var(--dur-2) var(--ease);
+	}
+
+	.item:hover .item__caret,
+	.item:focus-within .item__caret {
+		opacity: 1;
+	}
+
+	.item__body {
+		padding: 16px;
+		flex: 1;
+	}
+
+	.item__meta {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin: 0 0 0.5rem;
+		font-size: var(--fs-label);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.09em;
+		color: var(--text-muted);
+	}
+
+	.kind {
+		background: var(--surface-alt);
+		border-radius: 4px;
+		padding: 2px 6px;
+	}
+
+	.item__title {
+		margin: 0 0 0.4rem;
+		font-size: 20px;
+		line-height: 1.25;
+	}
+
+	.item__link {
+		color: var(--text);
+		text-decoration: none;
+		transition: color var(--dur-1) var(--ease);
+	}
+
+	/* Stretched hit area: the whole card is clickable, but the accessibility
+	   tree gets ONE link whose name is just the title. */
+	.item__link::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	.item:hover .item__link {
+		color: var(--accent);
+	}
+
+	.item__desc {
+		margin: 0;
+		font-size: var(--fs-sm);
+		color: var(--text-muted);
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
+	}
+
+	.item__wipe {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 2px;
+		background: var(--accent);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform var(--dur-2) var(--ease);
+	}
+
+	.item:hover .item__wipe,
+	.item:focus-within .item__wipe {
+		transform: scaleX(1);
+	}
+
+	@media (min-width: 860px) {
+		.item--feature {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: 1.1fr 1fr;
+			align-items: stretch;
+		}
+
+		.item--feature .item__frame {
+			height: 100%;
+		}
+
+		.item--feature .item__img {
+			height: 100%;
+			aspect-ratio: 16 / 10;
+		}
+
+		.item--feature .item__body {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			padding: 28px;
+		}
+
+		.item--feature .item__title {
+			font-size: 26px;
+		}
+
+		.item--feature .item__desc {
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
+			font-size: var(--fs-body);
+		}
+	}
+</style>

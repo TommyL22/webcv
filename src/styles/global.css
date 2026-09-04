@@ -1,140 +1,510 @@
-:root {
-  --accent: #2337ff;
-  --accent-dark: #000d8a;
-  --black: 15, 18, 25;
-  --gray: 96, 115, 159;
-  --gray-light: 229, 233, 240;
-  --gray-dark: 34, 41, 57;
-  --gray-gradient: rgba(var(--gray-light), 50%), #fff;
-  --box-shadow:
-    0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-    0 16px 32px rgba(var(--gray), 33%);
-}
+/* ============================================================================
+   Thomas Lind — design system
+   "A precision instrument, not a hacker costume."
+
+   One page ground, one raised surface, one dark readout panel whose colour is
+   CONSTANT in both themes. Colour is themed by redefining tokens only — there
+   is no second stylesheet and no `html.dark` overrides.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- fonts -- */
 @font-face {
-  font-family: "Atkinson";
+  font-family: "Atkinson Hyperlegible";
   src: url("/fonts/atkinson-regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Atkinson";
+  font-family: "Atkinson Hyperlegible";
   src: url("/fonts/atkinson-bold.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
+/* Metric-matched fallbacks so the webfont swap does not reflow the hero. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Helvetica Neue"), local("Arial");
+  size-adjust: 97%;
+  ascent-override: 92%;
+  descent-override: 24%;
+}
+@font-face {
+  font-family: "JBM Fallback";
+  src: local("Menlo"), local("Consolas"), local("DejaVu Sans Mono");
+  size-adjust: 98%;
+  ascent-override: 102%;
+  descent-override: 30%;
+}
+
+/* --------------------------------------------------------------- tokens -- */
+:root {
+  color-scheme: light;
+
+  --bg: #f1f3f5;
+  --surface: #ffffff;
+  --surface-alt: #e5e9ee;
+  --surface-hover: #e9ecf0;
+  --text: #12161d;
+  --text-muted: #555e6c;
+  --hairline: #d2d9e1; /* DECORATIVE ONLY — never on a control */
+  --line-strong: #6b7583; /* the AA border, the only one allowed on a control */
+  --accent: #8f4d00;
+  --accent-strong: #743e00;
+  --accent-text: #ffffff;
+  --accent-soft: #f6eada;
+  --selection: #f0dfc7;
+  --accent-underline: #cdaf8c;
+
+  /* Not a colour: the numeric input to the tech-logo silhouette filter. */
+  --logo-invert: 0;
+
+  /* Constant in BOTH themes. */
+  --logo-plate: #f4f6f8;
+  --signal-dim: #b8862e;
+
+  --font-display: "Archivo Variable", "Archivo Fallback", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Atkinson", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JBM Fallback", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-hero: clamp(3.25rem, 2.05rem + 5.3vw, 5.5rem);
+  --fs-h1: clamp(2.125rem, 1.6rem + 2.25vw, 3.25rem);
+  --fs-h2: clamp(1.5rem, 1.28rem + 0.95vw, 2rem);
+  --fs-h3: 1.375rem;
+  --fs-h4: 1.125rem;
+  --fs-lead: 1.25rem;
+  --fs-body: clamp(1rem, 0.955rem + 0.22vw, 1.0625rem);
+  --fs-prose: 1.125rem;
+  --fs-sm: 0.9375rem;
+  --fs-meta: 0.8125rem;
+  --fs-label: 0.75rem;
+  --fs-micro: 0.6875rem;
+
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 300ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --rail: 5.5rem;
+  --container: 1160px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-h: 60px;
+}
+
+/* Only the CHANGED tokens are redefined. The media query is what makes the
+   no-JS path correct for a dark-preference visitor. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b0e13;
+    --surface: #12161d;
+    --surface-alt: #181d26;
+    --surface-hover: #1b222b;
+    --text: #e8ecf2;
+    --text-muted: #9ba6b4;
+    --hairline: #2a323e;
+    --line-strong: #697585;
+    --accent: #ffb224;
+    --accent-strong: #ffc456;
+    --accent-text: #14100a;
+    --accent-soft: #251e12;
+    --selection: #3a2e17;
+    --accent-underline: #7d5c20;
+    --logo-invert: 1;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0e13;
+  --surface: #12161d;
+  --surface-alt: #181d26;
+  --surface-hover: #1b222b;
+  --text: #e8ecf2;
+  --text-muted: #9ba6b4;
+  --hairline: #2a323e;
+  --line-strong: #697585;
+  --accent: #ffb224;
+  --accent-strong: #ffc456;
+  --accent-text: #14100a;
+  --accent-soft: #251e12;
+  --selection: #3a2e17;
+  --accent-underline: #7d5c20;
+  --logo-invert: 1;
+}
+
+/* SCOPED TOKEN INVERSION.
+   `.panel` re-declares the same token names, so anything inside it — buttons,
+   focus rings, carets, code — resolves correctly with no `.on-dark` variants
+   and no per-theme overrides. The panel is the site's one "screen". */
+.panel {
+  --bg: #0b0e13;
+  --surface: #12161d;
+  --surface-alt: #181d26;
+  --surface-hover: #1b222b;
+  --text: #e8ecf2;
+  --text-muted: #9ba6b4;
+  --hairline: #2a323e;
+  --line-strong: #697585;
+  --accent: #ffb224;
+  --accent-strong: #ffc456;
+  --accent-text: #14100a;
+  --accent-soft: #251e12;
+  /* These three keep .panel's list identical to :root[data-theme="dark"].
+     --selection is load-bearing: ::selection inherits custom properties from
+     its originating element, so without it, selecting hero text resolved
+     --text to the panel's #e8ecf2 but --selection to the LIGHT #f0dfc7 —
+     1.10:1, i.e. invisible. The other two are inert here today and exist so
+     the next token added to the dark block cannot reintroduce the same gap. */
+  --selection: #3a2e17;
+  --accent-underline: #7d5c20;
+  --logo-invert: 1;
+}
+
+/* ----------------------------------------------------------------- base -- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: "Atkinson", sans-serif;
   margin: 0;
   padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
   text-align: left;
-  background: #e5e9f0; /* Flat pale background */
   min-height: 100vh;
   word-wrap: break-word;
   overflow-wrap: break-word;
-  color: rgb(var(--gray-dark));
-  font-size: 20px;
-  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Header and footer: flat, slightly darker than body */
-header, footer {
-  background: #fff;
-  color: rgb(96, 115, 159);
+body > main {
+  flex: 1 0 auto;
 }
-main {
-  width: 720px;
-  max-width: calc(100% - 2em);
-  margin: auto;
-  padding: 3em 1em;
+
+::selection {
+  background: var(--selection);
+  color: var(--text);
 }
+
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  margin: 0 0 0.5rem 0;
-  color: rgb(var(--black));
-  line-height: 1.2;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  color: var(--text);
+  text-wrap: balance;
 }
+
 h1 {
-  font-size: 3.052em;
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 h2 {
-  font-size: 2.441em;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 h3 {
-  font-size: 1.953em;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 h4 {
-  font-size: 1.563em;
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
-h5 {
-  font-size: 1.25em;
+
+h1,
+h2,
+h3,
+h4,
+section,
+[id] {
+  scroll-margin-top: calc(var(--header-h) + 1.75rem);
 }
+
+p {
+  margin: 0 0 1.15em;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+}
+
 strong,
 b {
   font-weight: 700;
 }
-a {
-  color: var(--accent);
-}
-a:hover {
-  color: var(--accent);
-}
-p {
-  margin-bottom: 1em;
-}
-.prose p {
-  margin-bottom: 2em;
-}
-textarea {
-  width: 100%;
-  font-size: 16px;
-}
-input {
-  font-size: 16px;
-}
-table {
-  width: 100%;
-}
+
 img {
   max-width: 100%;
   height: auto;
+}
+
+table {
+  width: 100%;
+}
+
+/* One focus rule, sitewide. Because the ring is --text and always sits on the
+   current scope's --bg, it is 16.3:1 on the page AND inside the dark panel. */
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
   border-radius: 8px;
 }
-code {
-  padding: 2px 5px;
-  background-color: rgb(var(--gray-light));
-  border-radius: 2px;
+
+/* --------------------------------------------------------- the caret ----- */
+/* The site's atomic primitive: one filled rectangle at a 0.6:1 ratio, reused
+   at five scales. `currentColor` makes every instance contrast-correct by
+   construction, in any scope. */
+.caret {
+  display: inline-block;
+  width: 0.46em;
+  height: 0.78em;
+  background: currentColor;
+  border-radius: 1px;
+  vertical-align: -0.06em;
+  margin-left: 0.1em;
 }
-pre {
-  padding: 1.5em;
+
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.caret--live {
+  color: var(--accent);
+  animation: caret-blink 1.06s steps(1) infinite;
+}
+
+/* Blinks only while the window has focus — a live session, not a GIF. */
+html.window-blur .caret--live {
+  animation: none;
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------- layout ---- */
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  position: relative;
+}
+
+.shell__rail {
+  grid-column: 1;
+  justify-self: end;
+  padding-right: 1.25rem;
+  text-align: right;
+}
+
+.shell__main {
+  grid-column: 2;
+  position: relative;
+  min-width: 0;
+}
+
+/* THE SPINE — a real element, so it can draw itself down and be capped in
+   amber. It survives to 375px; it is the concept, not a decoration. */
+.spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--hairline);
+  pointer-events: none;
+}
+
+.spine::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 3px;
+  height: 26px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+@media (max-width: 999px) {
+  :root {
+    --rail: 0px;
+  }
+  .shell__rail {
+    display: none;
+  }
+}
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ----------------------------------------------------- section headers --- */
+.section {
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.eyebrow .caret {
+  width: 5px;
+  height: 8px;
+  margin: 0;
+  color: var(--accent);
+  vertical-align: baseline;
+}
+
+.eyebrow__num {
+  display: inline;
+}
+
+.section__rule {
+  border: 0;
+  height: 1px;
+  background: var(--hairline);
+  margin: 1.25rem 0 2rem;
+  width: 100%;
+}
+
+/* -------------------------------------------------------------- chips ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--fs-label);
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  transition:
+    border-color var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+.chip:hover,
+.chip:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface-hover);
+}
+
+/* Colour is never the only cue: border position + wash + sr-only text + legend. */
+.chip--core {
+  border-left: 2px solid var(--accent);
+  padding-left: 9px;
+  background: var(--accent-soft);
+}
+
+/* ------------------------------------------------------------ buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  height: 46px;
+  padding: 0 20px;
   border-radius: 8px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
 }
-pre > code {
-  all: unset;
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid var(--accent);
 }
-blockquote {
-  border-left: 4px solid var(--accent);
-  padding: 0 0 0 20px;
-  margin: 0px;
-  font-size: 1.333em;
+.btn--primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
 }
-hr {
-  border: none;
-  border-top: 1px solid rgb(var(--gray-light));
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
 }
-@media (max-width: 720px) {
-  body {
-    font-size: 18px;
-  }
-  main {
-    padding: 1em;
-  }
+.btn--ghost:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  flex: none;
+}
+
+/* --------------------------------------------------------------- cards --- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+}
+
+/* ---------------------------------------------------------------- misc --- */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .sr-only {
@@ -145,20 +515,84 @@ hr {
   height: 1px;
   width: 1px;
   overflow: hidden;
-  /* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-  clip: rect(1px 1px 1px 1px);
-  /* maybe deprecated but we need to support legacy browsers */
   clip: rect(1px, 1px, 1px, 1px);
-  /* modern browsers, clip-path works inwards from each corner */
   clip-path: inset(50%);
-  /* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
   white-space: nowrap;
 }
 
-.tech-card {
-  background: #fff;
+.skip {
+  position: absolute;
+  left: -9999px;
 }
 
-.title {
-  color: rgb(var(--black));
+/* The skip target is focusable only so the link works in Safari; it should not
+   paint a focus ring of its own. */
+main:focus,
+main:focus-visible {
+  outline: none;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 60;
+  position: fixed;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 0 20px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+}
+
+/* Colour transitions fire ONLY on an explicit toggle, never on page load. */
+html.theme-switching body,
+html.theme-switching header,
+html.theme-switching footer,
+html.theme-switching .card,
+html.theme-switching .chip {
+  transition:
+    background-color 220ms var(--ease),
+    border-color 220ms var(--ease),
+    color 220ms var(--ease);
+}
+
+/* ------------------------------------------------------ reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* MUST come after the blanket rule. `animation-iteration-count: 1` on the
+     blink would run one iteration and strand the caret at opacity 0 — the
+     cursor would vanish for exactly the users least able to work out why. */
+  .caret--live {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  /* Must name the ANIMATED elements, not their container: opacity does not
+     inherit, so `opacity: 1` on .power-on never reached these children. */
+  .power-on .ident,
+  .power-on .cue,
+  .power-on .subline {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .card:hover img,
+  .entry:hover img {
+    transform: none !important;
+  }
 }
