@@ -66,7 +66,7 @@ Incident, Status, Customer, Department, Summary, Description, Resolution, Servic
 
 ## Screenshots
 
-<img width="1536" height="1024" alt="The Ivanti Ticket Report Tool interface, showing ticket age analysis and owner activity charts" src="/ivanti-ticket-report-tool.jpg">
+![The Ivanti Ticket Report Tool interface, showing ticket age analysis and owner activity charts](/ivanti-screenshot.png)
 
 
 ## License

@@ -2,16 +2,27 @@
 // Every inline style and both inline onmouseover/onmouseout handlers are gone.
 // Inline handlers bypass prefers-reduced-motion and break under any future CSP
 // — a poor look on a security specialist's own site.
-const technologies = [
+// `img` is optional. A tile without one renders its name as a typographic
+// wordmark instead — deliberately, rather than approximating a brand mark we
+// don't have the asset for. Drop a real logo into /public/tech and add the
+// `img` field and the tile upgrades itself with no other change.
+// Ordered security → platforms → automation. Twelve tiles, and the grid below
+// pins the column count to 6/4/3/2 rather than using auto-fill, because 12
+// divides evenly by all four — so the plate is always a complete rectangle
+// with no half-empty final row. Adding a 13th tile breaks that; add three.
+const technologies: { name: string; img?: string }[] = [
 	{ name: "Cisco", img: "/tech/cisco.png" },
 	{ name: "Palo Alto", img: "/tech/palo-alto.png" },
 	{ name: "Defender", img: "/tech/defender.png" },
+	{ name: "Tenable" },
 	{ name: "Rapid7", img: "/tech/rapid7.png" },
 	{ name: "Linux", img: "/tech/linux.png" },
 	{ name: "Docker", img: "/tech/docker.png" },
-	{ name: "Python", img: "/tech/python.png" },
 	{ name: "Azure", img: "/tech/azure.png" },
 	{ name: "Microsoft 365", img: "/tech/m365.png" },
+	{ name: "Python", img: "/tech/python.png" },
+	{ name: "Power Automate" },
+	{ name: "Power BI" },
 ];
 ---
 
@@ -19,15 +30,21 @@ const technologies = [
 	{
 		technologies.map((tech, i) => (
 			<li class="tech">
-				<img
-					class="tech__img"
-					src={tech.img}
-					alt=""
-					width="88"
-					height="40"
-					loading={i < 3 ? "eager" : "lazy"}
-					decoding="async"
-				/>
+				{tech.img ? (
+					<img
+						class="tech__img"
+						src={tech.img}
+						alt=""
+						width="88"
+						height="40"
+						loading={i < 4 ? "eager" : "lazy"}
+						decoding="async"
+					/>
+				) : (
+					<span class="tech__mark" aria-hidden="true">
+						{tech.name}
+					</span>
+				)}
 				<span class="tech__name mono">{tech.name}</span>
 			</li>
 		))
@@ -42,7 +59,7 @@ const technologies = [
 	   grey block. */
 	.stack {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+		grid-template-columns: repeat(6, 1fr);
 		gap: 1px;
 		background: var(--surface);
 		border: 1px solid var(--hairline);
@@ -93,6 +110,32 @@ const technologies = [
 		opacity: 1;
 	}
 
+	/* Wordmark stand-in for a tile with no logo asset. Occupies the same 88x40
+	   slot as an image so the grid's optical rhythm is unchanged, and is
+	   aria-hidden because .tech__name below already carries the accessible
+	   name — otherwise a screen reader would read it twice. */
+	.tech__mark {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 88px;
+		height: 40px;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 15px;
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+		text-align: center;
+		color: var(--text);
+		opacity: 0.74;
+		transition: opacity var(--dur-2) var(--ease);
+	}
+
+	.tech:hover .tech__mark,
+	.tech:focus-within .tech__mark {
+		opacity: 1;
+	}
+
 	/* The name finally renders — and becomes the accessible name, which is why
 	   the images are alt="". A logo beside its own wordmark is redundant. */
 	.tech__name {
@@ -102,5 +145,28 @@ const technologies = [
 		letter-spacing: 0.1em;
 		color: var(--text-muted);
 		text-align: center;
+	}
+
+	/* 12 tiles ÷ 6, 4, 3, 2 — every row stays full at every width. */
+	@media (max-width: 1000px) {
+		.stack {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+
+	@media (max-width: 720px) {
+		.stack {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	@media (max-width: 480px) {
+		.stack {
+			grid-template-columns: repeat(2, 1fr);
+		}
+		.tech {
+			min-height: 96px;
+			padding: 12px 8px;
+		}
 	}
 </style>
