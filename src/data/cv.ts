@@ -84,33 +84,68 @@ export interface SkillGroup {
 export const SKILLS: SkillGroup[] = [
   {
     label: "Threat & Vulnerability",
-    items: ["Rapid7", "Tenable", "Nmap", "Microsoft Defender", "Vulnerability assessment", "Penetration testing"],
-    core: ["Rapid7", "Tenable", "Nmap", "Microsoft Defender"],
+    items: [
+      "Tenable", "Nmap", "MS Defender / Sentinel", "Kali Linux", "Nuclei",
+      "ELK / Elastic Kibana", "Shodan", "Rapid7", "Penetration testing",
+      "Vulnerability assessment",
+    ],
+    core: [
+      "Tenable", "Nmap", "MS Defender / Sentinel", "Kali Linux", "Nuclei",
+      "ELK / Elastic Kibana",
+    ],
   },
   {
     label: "Endpoint & Identity",
-    items: ["Intune", "Active Directory", "SCCM", "JAMF", "Windows 11 migration"],
-    core: ["Intune", "Active Directory"],
+    items: [
+      "Intune", "Active Directory", "SCCM", "JAMF", "Windows 11 migration",
+      "Azure Roles", "Azure Groups", "Snow",
+    ],
+    core: [
+      "Azure Roles", "Azure Groups",
+    ],
   },
   {
     label: "Networking",
-    items: ["Cisco", "Juniper", "Fortinet", "Meraki", "Palo Alto", "SolarWinds", "DNS", "DHCP", "VPN"],
-    core: ["Palo Alto", "SolarWinds"],
+    items: [
+      "ELK / Elastic Kibana", "Cisco", "Cisco FTD", "Palo Alto", "SolarWinds",
+      "Meraki", "DNS", "DHCP", "VPN",
+    ],
+    core: [
+      "ELK / Elastic Kibana",
+    ],
   },
   {
     label: "Automation & Code",
-    items: ["Python", "PowerShell", "Bash", "JavaScript", "SQL", "Java"],
-    core: ["Python", "PowerShell", "Bash"],
+    items: [
+      "Python", "PowerShell", "Bash", "JavaScript", "SQL", "PostgreSQL", "Java",
+      "Power Automate", "n8n", "Cron", "Power BI",
+    ],
+    core: [
+      "Python", "PowerShell", "Bash", "PostgreSQL", "Power Automate", "Cron",
+      "Power BI",
+    ],
   },
   {
     label: "Platforms",
-    items: ["Linux (RedHat, CentOS)", "Windows Server", "macOS", "Docker", "Nginx", "Azure", "Microsoft 365"],
-    core: ["Linux (RedHat, CentOS)", "Docker"],
+    items: [
+      "Linux (Ubuntu, RedHat, Oracle, Kali)", "Windows Server", "macOS", "Docker",
+      "Nginx", "Azure", "Microsoft 365",
+    ],
+    core: [
+      "Linux (Ubuntu, RedHat, Oracle, Kali)", "Windows Server", "Docker",
+      "Microsoft 365",
+    ],
   },
   {
     label: "Practice",
-    items: ["ITIL 4", "Major incident management", "Process improvement", "Knowledge base authoring"],
-    core: ["ITIL 4"],
+    items: [
+      "ITIL 4", "Major incident management", "Process improvement",
+      "Knowledge base authoring", "Customer service", "Management",
+    ],
+    core: [
+      "ITIL 4", "Major incident management", "Process improvement",
+      "Knowledge base authoring",
+    ],
   },
 ];
 
