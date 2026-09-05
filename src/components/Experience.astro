@@ -36,9 +36,17 @@ for (const role of roles) {
 						)}
 
 						<article class="row entry">
+							{/* A role that starts and ends in the same year prints that year
+							    once, rather than "2025 —" above "2025". */}
 							<p class="row__date mono">
-								<span>{role.from} —</span>
-								<span>{role.to === "Present" ? "Present" : role.to}</span>
+								{role.from === role.to ? (
+									<span>{role.from}</span>
+								) : (
+									<>
+										<span>{role.from} —</span>
+										<span>{role.to}</span>
+									</>
+								)}
 							</p>
 
 							<div class="row__rail">

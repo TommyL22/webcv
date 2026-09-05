@@ -32,7 +32,7 @@ export const ROLES: Role[] = [
   {
     title: "Systems Analyst",
     org: "University of Glasgow",
-    from: "2024",
+    from: "2025",
     to: "2025",
     summary:
       "Led process improvement for the team while supporting estate-wide endpoint and identity projects.",
@@ -47,8 +47,8 @@ export const ROLES: Role[] = [
   {
     title: "NOC Network Analyst",
     org: "Sword Ping Network Solutions",
-    from: "2023",
-    to: "2024",
+    from: "2024",
+    to: "2025",
     summary:
       "First IT role. Monitored and troubleshot multi-vendor client networks, and automated the repetitive parts of the job.",
     highlights: [
@@ -61,7 +61,7 @@ export const ROLES: Role[] = [
   {
     title: "Sales & Team Lead",
     org: "Currys PC World",
-    from: "2019",
+    from: "2021",
     to: "2023",
     summary:
       "Worked through university, translating complex technical concepts into plain, customer-focused advice.",
