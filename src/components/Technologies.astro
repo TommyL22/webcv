@@ -14,7 +14,7 @@ const technologies: { name: string; img?: string }[] = [
 	{ name: "Cisco", img: "/tech/cisco.svg" },
 	{ name: "Palo Alto", img: "/tech/palo-alto.svg" },
 	{ name: "Defender", img: "/tech/defender.png" },
-	{ name: "Tenable" },
+	{ name: "Tenable", img: "/tech/tenable.png" },
 	{ name: "Rapid7", img: "/tech/rapid7.png" },
 	{ name: "Linux", img: "/tech/linux.svg" },
 	{ name: "Docker", img: "/tech/docker.svg" },
@@ -91,8 +91,14 @@ const technologies: { name: string; img?: string }[] = [
 	   a dark grey while the artwork stayed dark — so Cisco, Palo Alto, Rapid7
 	   and Defender effectively disappeared. Reducing each mark to a single-ink
 	   silhouette that inherits the theme makes legibility structural rather
-	   than something to re-check by eye every time the palette moves. Brand
-	   colour is revealed on hover. */
+	   than something to re-check by eye every time the palette moves.
+
+	   The filter is NEVER removed, including on hover. Revealing true brand
+	   colour reintroduces exactly the bug this fixes: Cisco, Palo Alto, Linux,
+	   Tenable and Power Automate are all dark-inked marks — and the
+	   currentColor vector marks resolve to black inside an <img> — so on the
+	   dark card they disappear again. Hover lifts opacity instead, which is
+	   legible in both themes by construction. */
 	.tech__img {
 		width: 88px;
 		height: 40px;
@@ -106,7 +112,6 @@ const technologies: { name: string; img?: string }[] = [
 
 	.tech:hover .tech__img,
 	.tech:focus-within .tech__img {
-		filter: none;
 		opacity: 1;
 	}
 
